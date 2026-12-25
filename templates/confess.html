@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Serious Question 👀</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1d1233, #512447, #17152e);
+            color: white;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 550px;
+            padding: 45px 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .emoji {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .message {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #eee;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 90px;
+            position: relative;
+        }
+
+        button {
+            border: none;
+            padding: 14px 27px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        #sayBtn {
+            background: #ff5c93;
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 92, 147, 0.3);
+        }
+
+        #sayBtn:hover {
+            transform: scale(1.08);
+        }
+
+        #noBtn {
+            background: white;
+            color: #333;
+            position: relative;
+            z-index: 5;
+        }
+
+        #confession {
+            display: none;
+            animation: appear 1s ease;
+        }
+
+        #confession h2 {
+            color: #ff91b8;
+            font-size: 29px;
+            margin-bottom: 20px;
+        }
+
+        #confession p {
+            font-size: 19px;
+            line-height: 1.8;
+        }
+
+        .backBtn {
+            margin-top: 25px;
+            background: #ff5c93;
+            color: white;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #ccc;
+            font-size: 12px;
+        }
+
+        @media(max-width: 450px) {
+            h1 {
+                font-size: 26px;
+            }
+
+            .message {
+                font-size: 16px;
+            }
+
+            button {
+                padding: 13px 20px;
+            }
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            background: #111;
+            color: white;
+        }
+
+        /* Same background as index.html */
+        .background {
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.45),
+                    rgba(0, 0, 0, 0.65)),
+                url("/static/image2.png") center/cover no-repeat;
+            filter: brightness(0.85);
+            z-index: -1;
+            animation: zoom 15s infinite alternate;
+        }
+
+        @keyframes zoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.12);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background"></div>
+
+    <div class="card">
+
+        <div id="question">
+
+            <div class="emoji">🥺</div>
+
+            <h1>Hey, Listen...</h1>
+
+            <p class="message">
+                I have something to tell you.<br>
+                It's kind of serious... 👀<br>
+                Are you ready to hear it?
+            </p>
+
+            <div class="buttons">
+                <button id="sayBtn" onclick="showConfession()">
+                    Say it ❤️
+                </button>
+
+                <button id="noBtn">
+                    Don't say it 🙈
+                </button>
+            </div>
+
+            <div class="footer">
+                Choose wisely... 😏
+            </div>
+
+        </div>
+
+        <div id="confession">
+
+            <div class="emoji">💗</div>
+
+            <h2>Okay, Here It Goes!</h2>
+
+            <p>
+                I just wanted to say ...
+                <br><br>
+                those three words on the occasion of
+                <br><br>
+                NEW YEAR 😊
+                <br><br>
+                That's what I wanted to confess. 🙈
+            </p>
+            <form action="{{ url_for('newyear') }}" method="POST">
+                <button class="backBtn" onclick="goBack()">
+                    Say it 😁
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+
+        function runAway() {
+            const padding = 15;
+
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const x = padding + Math.random() * Math.max(0, maxX - padding);
+            const y = padding + Math.random() * Math.max(0, maxY - padding);
+
+            noBtn.style.position = "fixed";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        // Desktop: run when mouse approaches
+        noBtn.addEventListener("mouseenter", runAway);
+
+        // Mobile: run when touched
+        noBtn.addEventListener("touchstart", function (e) {
+            e.preventDefault();
+            runAway();
+        }, { passive: false });
+
+        function showConfession() {
+            document.getElementById("question").style.display = "none";
+            document.getElementById("confession").style.display = "block";
+        }
+
+        function goBack() {
+            document.getElementById("confession").style.display = "none";
+            document.getElementById("question").style.display = "block";
+
+            noBtn.style.position = "relative";
+            noBtn.style.left = "auto";
+            noBtn.style.top = "auto";
+        }
+    </script>
+
+</body>
+
+</html>

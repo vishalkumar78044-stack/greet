@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 🎆</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050516;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.countdown-box {
+    animation: fadeIn 1s ease;
+}
+
+#count {
+    font-size: clamp(100px, 25vw, 180px);
+    font-weight: bold;
+    color: #ffcf70;
+    text-shadow: 0 0 30px #ff8c00,
+                 0 0 70px #ff4500;
+    animation: pop 1s ease infinite;
+}
+
+.countdown-text {
+    font-size: 20px;
+    letter-spacing: 5px;
+    color: #ddd;
+}
+
+#celebration {
+    display: none;
+    animation: reveal 2s ease;
+}
+
+.year {
+    font-size: clamp(65px, 14vw, 115px);
+    font-weight: 900;
+    background: linear-gradient(
+        90deg,
+        #ffdf70,
+        #ff71a8,
+        #72e9ff,
+        #ffdf70
+    );
+    background-size: 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+    filter: drop-shadow(0 0 20px #ff9c35);
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 65px);
+    margin-bottom: 5px;
+    color: #fff;
+    text-shadow: 0 0 20px #ff70a5;
+}
+
+.subtitle {
+    font-size: 21px;
+    margin-top: 20px;
+    line-height: 1.7;
+    color: #ffe6f0;
+}
+
+.emoji {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.personal-message {
+    margin: 25px auto 0;
+    max-width: 600px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #f7dce8;
+}
+
+.signature {
+    margin-top: 25px;
+    color: #ffb6d1;
+    font-size: 18px;
+}
+
+@keyframes pop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes shine {
+    0% { background-position: 0%; }
+    100% { background-position: 300%; }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+#flash {
+    position: fixed;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.flash-effect {
+    animation: flash 0.5s ease;
+}
+
+@keyframes flash {
+    0% { opacity: 0.7; }
+    100% { opacity: 0; }
+}
+
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 5;
+    padding: 12px 18px;
+    border: 1px solid #ff9bc4;
+    border-radius: 30px;
+    color: white;
+    background: #24102c;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+<div id="flash"></div>
+
+<div class="container">
+
+    <!-- Countdown -->
+    <div class="countdown-box" id="countdownBox">
+
+        <div class="emoji">🎆</div>
+
+        <div id="count">3</div>
+
+        <p class="countdown-text">
+            GET READY FOR SOMETHING SPECIAL
+        </p>
+
+    </div>
+
+    <!-- Celebration -->
+    <div id="celebration">
+
+        <div class="emoji">🥳🎉❤️</div>
+
+        <h1>HAPPY NEW YEAR</h1>
+        <br>
+        <h1>Janhavi</h1>
+
+        <div class="year">2027!</div>
+
+        <p class="subtitle">
+            A new year, a new beginning,<br>
+            and countless reasons to smile! ✨
+        </p>
+
+        <div class="personal-message">
+            May this year bring you endless happiness,
+            beautiful memories, success and everything
+            your heart wishes for.
+
+            <br><br>
+
+            Keep smiling, keep shining,
+            and never stop being YOU! ❤️
+
+            <br><br>
+
+            I hope 2027 becomes one of your
+            most beautiful chapters. 🥂
+        </div>
+
+        <div class="signature">
+            With lots of wishes ❤️
+        </div>
+
+    </div>
+
+</div>
+
+<button class="music-btn" id="musicBtn">
+    ▶ Play Music
+</button>
+
+<audio id="music" loop>
+    <source src="/static/music/music_her.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// COUNTDOWN
+let number = 3;
+
+const count = document.getElementById("count");
+const countdownBox = document.getElementById("countdownBox");
+const celebration = document.getElementById("celebration");
+const flash = document.getElementById("flash");
+
+const countdown = setInterval(() => {
+
+    number--;
+
+    if (number > 0) {
+        count.innerText = number;
+    }
+
+    else if (number === 0) {
+
+        count.innerText = "0";
+
+        flash.classList.remove("flash-effect");
+        void flash.offsetWidth;
+        flash.classList.add("flash-effect");
+
+    }
+
+    else {
+
+        clearInterval(countdown);
+
+        countdownBox.style.display = "none";
+        celebration.style.display = "block";
+
+        startFireworks();
+        startConfetti();
+
+    }
+
+}, 1000);
+
+
+// FIREWORKS ANIMATION
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let fireworks = [];
+let particles = [];
+
+function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+class Firework {
+
+    constructor() {
+        this.x = Math.random() * width;
+        this.y = height;
+        this.targetY = Math.random() * height * 0.55 + 40;
+        this.speed = 5 + Math.random() * 4;
+        this.color = `hsl(${Math.random()*360},100%,65%)`;
+    }
+
+    update() {
+        this.y -= this.speed;
+
+        if (this.y <= this.targetY) {
+            explode(this.x, this.y, this.color);
+            return false;
+        }
+
+        return true;
+    }
+
+    draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+    }
+
+}
+
+class Particle {
+
+    constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 1;
+
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+
+        this.alpha = 1;
+        this.gravity = 0.04;
+    }
+
+    update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += this.gravity;
+
+        this.vx *= 0.98;
+        this.vy *= 0.98;
+
+        this.alpha -= 0.012;
+
+        return this.alpha > 0;
+    }
+
+    draw() {
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+    }
+
+}
+
+function explode(x, y, color) {
+
+    for (let i = 0; i < 75; i++) {
+        particles.push(new Particle(x, y, color));
+    }
+
+}
+
+function startFireworks() {
+
+    setInterval(() => {
+        fireworks.push(new Firework());
+    }, 450);
+
+}
+
+function animate() {
+
+    ctx.fillStyle = "rgba(5,5,22,0.18)";
+    ctx.fillRect(0, 0, width, height);
+
+    fireworks = fireworks.filter(f => {
+        f.draw();
+        return f.update();
+    });
+
+    particles = particles.filter(p => {
+        p.draw();
+        return p.update();
+    });
+
+    requestAnimationFrame(animate);
+
+}
+
+animate();
+
+
+// CONFETTI
+function startConfetti() {
+
+    const colors = [
+        "#ff4f81",
+        "#ffdb58",
+        "#51d9ff",
+        "#b76bff",
+        "#65ff9b"
+    ];
+
+    for (let i = 0; i < 120; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.style.position = "fixed";
+        piece.style.width = "8px";
+        piece.style.height = "12px";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.top = "-20px";
+        piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.zIndex = "3";
+        piece.style.pointerEvents = "none";
+
+        document.body.appendChild(piece);
+
+        const duration = 4 + Math.random() * 5;
+
+        piece.animate([
+            { transform: "translateY(0) rotate(0deg)" },
+            {
+                transform:
+                `translateY(${window.innerHeight + 50}px)
+                 rotate(${Math.random()*1000}deg)`
+            }
+        ], {
+            duration: duration * 1000,
+            iterations: Infinity
+        });
+
+    }
+
+}
+
+
+// MUSIC BUTTON
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+musicBtn.addEventListener("click", () => {
+
+    if (music.paused) {
+        music.play();
+        musicBtn.innerText = "⏸ Pause Music";
+    } else {
+        music.pause();
+        musicBtn.innerText = "▶ Play Music";
+    }
+
+});
+
+</script>
+
+</body>
+</html>

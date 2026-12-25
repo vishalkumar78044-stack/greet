@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Greeting ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            background: #111;
+            color: white;
+        }
+
+        /* Background photo */
+        .background {
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(rgba(0,0,0,0.45),
+                                rgba(0,0,0,0.65)),
+                url("/static/image.png") center/cover no-repeat;
+            filter: brightness(0.85);
+            z-index: -1;
+            animation: zoom 15s infinite alternate;
+        }
+
+        @keyframes zoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.12); }
+        }
+
+        /* Main content */
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease;
+            text-shadow: 0 3px 15px black;
+        }
+
+        p {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            max-width: 600px;
+            line-height: 1.7;
+            animation: fadeIn 3s ease;
+            text-shadow: 0 2px 10px black;
+        }
+
+        .heart {
+            font-size: 55px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Music button */
+        .music-btn {
+            margin-top: 35px;
+            padding: 13px 25px;
+            border: 1px solid white;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .music-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* Floating hearts */
+        .floating-heart {
+            position: absolute;
+            bottom: -30px;
+            font-size: 22px;
+            animation: floatUp 7s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0);
+                opacity: 0;
+            }
+            20% { opacity: 1; }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <div class="container">
+        <div class="heart">❤️</div>
+
+        <h1>Hey, Beautiful! ✨</h1>
+
+        <p>
+            Just wanted to make you smile today.
+            You deserve all the happiness in the world.
+            Keep shining and keep being amazing! ❤️
+        </p>
+
+        <button class="music-btn" id="musicBtn">
+            ▶ Play Music
+        </button>
+        <br>
+        <form action="{{ url_for('confess') }}" method="POST">
+            <button type="submit" style="background:#f46822; color:white; padding:10px 18px;
+                 border:0; border-radius:6px; cursor:pointer; font-size:16px;">Want to say somthing</button>
+        </form>
+    </div>
+
+    <!-- Background music -->
+    <audio id="bgMusic" loop autoplay>
+        <source src="/static/music/music_her.mp3" type="audio/mpeg">
+    </audio>
+    <!-- music.play() -->
+
+    <script>
+        const music = document.getElementById("bgMusic");
+        const button = document.getElementById("musicBtn");
+
+        // Attempt autoplay
+        music.play().then(() => {
+            button.innerHTML = "⏸ Pause Music";
+        }).catch(() => {
+            button.innerHTML = "▶ Play Music";
+        });
+
+        // Play / Pause
+        button.addEventListener("click", () => {
+            if (music.paused) {
+                music.play();
+                button.innerHTML = "⏸ Pause Music";
+            } else {
+                music.pause();
+                button.innerHTML = "▶ Play Music";
+            }
+        });
+
+        // Floating hearts
+        function createHeart() {
+            const heart = document.createElement("div");
+
+            heart.className = "floating-heart";
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration =
+                (5 + Math.random() * 5) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        setInterval(createHeart, 700);
+    </script>
+
+</body>
+</html>
