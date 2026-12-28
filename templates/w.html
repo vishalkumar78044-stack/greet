@@ -1,0 +1,158 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>can i get your no</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .video-container {
+            width: 90%;
+            max-width: 650px;
+            aspect-ratio: 4 / 3;
+            margin: 20px auto;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            font-family: 'Segoe UI', sans-serif;
+            background: #111;
+            color: white;
+        }
+
+        /* Background photo */
+        .background {
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.45),
+                    rgba(0, 0, 0, 0.65)),
+                url("/static/image.png") center/cover no-repeat;
+            filter: brightness(0.85);
+            z-index: -1;
+            animation: zoom 15s infinite alternate;
+        }
+
+        input {
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+
+        @keyframes zoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.12);
+            }
+        }
+
+        /* Main content */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            gap: 20px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease;
+            text-shadow: 0 3px 15px black;
+        }
+
+        p {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            max-width: 600px;
+            line-height: 1.7;
+            animation: fadeIn 3s ease;
+            text-shadow: 0 2px 10px black;
+        }
+
+
+
+
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background"></div>
+    <div class="container">
+        <h2>Thanks ma'am</h2><br>
+
+        <div class="video-container">
+        
+
+        <a href="https://ig.me/m/vishalkumar78044" style="display:inline-block; background:#f46822; color:white; padding:10px 18px;
+        border:0; border-radius:6px; cursor:pointer; font-size:16px;
+        text-decoration:none;">
+                then send your smiling pics
+        </a>
+
+    </div>
+
+
+
+
+</body>
+
+</html>

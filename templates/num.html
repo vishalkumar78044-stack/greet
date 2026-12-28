@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>can i get your no</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+            background: #111;
+            color: white;
+        }
+
+        /* Background photo */
+        .background {
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.45),
+                    rgba(0, 0, 0, 0.65)),
+                url("/static/image.png") center/cover no-repeat;
+            filter: brightness(0.85);
+            z-index: -1;
+            animation: zoom 15s infinite alternate;
+        }
+
+        input {
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+
+        @keyframes zoom {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.12);
+            }
+        }
+
+        /* Main content */
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            margin-bottom: 20px;
+            animation: fadeIn 2s ease;
+            text-shadow: 0 3px 15px black;
+        }
+
+        p {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            max-width: 600px;
+            line-height: 1.7;
+            animation: fadeIn 3s ease;
+            text-shadow: 0 2px 10px black;
+        }
+
+        .heart {
+            font-size: 55px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Music button */
+        .music-btn {
+            margin-top: 35px;
+            padding: 13px 25px;
+            border: 1px solid white;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .music-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* Floating hearts */
+        .floating-heart {
+            position: absolute;
+            bottom: -30px;
+            font-size: 22px;
+            animation: floatUp 7s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background"></div>
+    <div class="container">
+        <h2>hey can i get your no.</h2>
+        <p>This time i will definitely sing a song for u</p><br><br>
+
+        <form action="{{ url_for('song') }}" method="POST">
+
+            <input type="tel" name="phone" placeholder="Enter 10 digit number" pattern="[6-9][0-9]{9}" maxlength="10"
+                required>
+            <br><br>
+
+            <button style="display:inline-block; background:#f46822; color:white; padding:10px 18px;
+        border:0; border-radius:6px; cursor:pointer; font-size:16px;
+        text-decoration:none;" type="submit">Ok but no cheating this time</button>
+
+        </form>
+    </div>
+
+
+
+</body>
+
+</html>
