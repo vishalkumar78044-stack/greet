@@ -13,7 +13,7 @@
         .video-container {
             width: 90%;
             max-width: 650px;
-            aspect-ratio: 4 / 3;
+            aspect-ratio: 9 / 16;
             margin: 20px auto;
         }
 
@@ -31,6 +31,49 @@
             font-family: 'Segoe UI', sans-serif;
             background: #111;
             color: white;
+        }
+
+        .btnch {
+            background: linear-gradient(135deg, #ff85a2, #ff5c8a);
+            color: white;
+
+            border: none;
+            border-radius: 30px;
+
+            padding: 14px 32px;
+
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+
+            letter-spacing: 0.5px;
+
+            cursor: pointer;
+
+            box-shadow: 0 5px 15px rgba(255, 92, 138, 0.3);
+
+            transition: all 0.3s ease;
+        }
+
+        /* Hover effect */
+        .btnch:hover {
+            background: linear-gradient(135deg, #ff5c8a, #ff3377);
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 8px 22px rgba(255, 92, 138, 0.45);
+        }
+
+        /* Click effect */
+        .btnch:active {
+            transform: scale(0.95);
+            box-shadow: 0 3px 8px rgba(255, 92, 138, 0.3);
+        }
+
+        /* Keyboard accessibility */
+        .btnch:focus-visible {
+            outline: 3px solid #ffb3c6;
+            outline-offset: 4px;
         }
 
         /* Background photo */
@@ -139,13 +182,18 @@
     <div class="container">
         <h2>Thanks ma'am</h2><br>
 
-        <div class="video-container">
-        
 
-        <a href="https://ig.me/m/vishalkumar78044" style="display:inline-block; background:#f46822; color:white; padding:10px 18px;
-        border:0; border-radius:6px; cursor:pointer; font-size:16px;
-        text-decoration:none;">
-                then send your smiling pics
+
+        <div class="video-container">
+            <video controls>
+                <source src="{{ url_for('static', filename='videos/song3.mp4') }}" type="video/mp4">
+                Your browser does not support video playback.
+            </video>
+        </div>
+
+
+        <a href="https://ig.me/m/vishalkumar78044" class="btnch" style="text-decoration:none;">
+            then send your smiling pics
         </a>
 
     </div>

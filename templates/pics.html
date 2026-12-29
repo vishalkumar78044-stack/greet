@@ -113,6 +113,49 @@
             }
         }
 
+        .btnch {
+            background: linear-gradient(135deg, #ff85a2, #ff5c8a);
+            color: white;
+
+            border: none;
+            border-radius: 30px;
+
+            padding: 14px 32px;
+
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+
+            letter-spacing: 0.5px;
+
+            cursor: pointer;
+
+            box-shadow: 0 5px 15px rgba(255, 92, 138, 0.3);
+
+            transition: all 0.3s ease;
+        }
+
+        /* Hover effect */
+        .btnch:hover {
+            background: linear-gradient(135deg, #ff5c8a, #ff3377);
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 8px 22px rgba(255, 92, 138, 0.45);
+        }
+
+        /* Click effect */
+        .btnch:active {
+            transform: scale(0.95);
+            box-shadow: 0 3px 8px rgba(255, 92, 138, 0.3);
+        }
+
+        /* Keyboard accessibility */
+        .btnch:focus-visible {
+            outline: 3px solid #ffb3c6;
+            outline-offset: 4px;
+        }
+
 
 
         @keyframes floatUp {
@@ -137,23 +180,19 @@
 
     <div class="background"></div>
     <div class="container">
-        <p>Mai apako hasate huye dekhana chahata hu</p> 
-        <p>can I</p>
+        <p>Can you show me your beautiful smile</p>
+        <!-- <p>can I</p> -->
 
 
         <form action="{{ url_for('w') }}" method="POST">
 
-            <button style="display:inline-block; background:#f46822; color:white; padding:10px 18px;
-        border:0; border-radius:6px; cursor:pointer; font-size:16px;
-        text-decoration:none;" type="submit">Yes why not</button>
+            <button class="btnch" style="text-decoration:none;" type="submit">Yes why not</button>
 
         </form>
 
         <form action="{{ url_for('j1') }}" method="POST">
 
-            <button style="display:inline-block; background:#f46822; color:white; padding:10px 18px;
-        border:0; border-radius:6px; cursor:pointer; font-size:16px;
-        text-decoration:none;" type="submit">No never</button>
+            <button class="btnch" style="text-decoration:none;" type="submit">No never</button>
 
         </form>
 

@@ -79,55 +79,6 @@ with app.app_context():
     db.create_all()
 
 
-# SONG ROUTE: Save phone number
-# @app.route('/song', methods=['GET', 'POST'])
-# def song():
-
-#     if request.method == 'POST':
-
-#         phone = request.form.get('phone', '').strip()
-
-#         # Validate Indian mobile number format
-#         if not (len(phone) == 10 and
-#                 phone.isdigit() and
-#                 phone[0] in '6789'):
-
-#             return "Invalid phone number! Go back and try again."
-
-#         # Store number in PostgreSQL
-#         new_number = PhoneSubmission(phone=phone)
-
-#         db.session.add(new_number)
-#         db.session.commit()
-
-#         return redirect(url_for('success'))
-
-#     return render_template('song.html')
-
-
-# CONFESS ROUTE: Count button clicks
-# @app.route('/confess', methods=['GET', 'POST'])
-# def confess():
-
-#     if request.method == 'POST':
-
-#         new_click = ButtonClick(button_name='confess')
-
-#         db.session.add(new_click)
-#         db.session.commit()
-
-#         return redirect(url_for('j2'))
-
-#     return redirect(url_for('j2'))
-
-
-
-
-
-
-
-
-
 @app.route("/")
 def home():
     return render_template("intro.html")
@@ -158,24 +109,6 @@ def num():
           return render_template('num.html')
 
 phone_numbers = []
-
-# @app.route("/song",methods=['GET','POST'])
-# def song():
-#     if request.method == 'POST':
-#         return render_template('song.html')
-#         phone = request.form.get('phone', '')
-
-#         # Validate phone number
-#         if len(phone) == 10 and phone.isdigit() and phone[0] in '6789':
-
-#             # Store phone number
-#             phone_numbers.append(phone)
-
-#             # Redirect to success page
-#             return redirect(url_for('success'))
-
-#     else:
-#         return "Invalid phone number! <a href='/num'>Try Again</a>"
 
 
 @app.route('/song', methods=['GET', 'POST'])

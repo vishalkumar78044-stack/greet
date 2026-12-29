@@ -97,6 +97,48 @@
             text-shadow: 0 2px 10px black;
         }
 
+        .btnch {
+            background: linear-gradient(135deg, #ff85a2, #ff5c8a);
+            color: white;
+
+            border: none;
+            border-radius: 30px;
+
+            padding: 14px 32px;
+
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+
+            letter-spacing: 0.5px;
+
+            cursor: pointer;
+
+            box-shadow: 0 5px 15px rgba(255, 92, 138, 0.3);
+
+            transition: all 0.3s ease;
+        }
+
+        /* Hover effect */
+        .btnch:hover {
+            background: linear-gradient(135deg, #ff5c8a, #ff3377);
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 8px 22px rgba(255, 92, 138, 0.45);
+        }
+
+        /* Click effect */
+        .btnch:active {
+            transform: scale(0.95);
+            box-shadow: 0 3px 8px rgba(255, 92, 138, 0.3);
+        }
+
+        /* Keyboard accessibility */
+        .btnch:focus-visible {
+            outline: 3px solid #ffb3c6;
+            outline-offset: 4px;
+        }
 
 
 
@@ -121,18 +163,23 @@
     <div class="container">
         <h2>Yarr mai hath thode na mang raha hu</h2><br>
         <h2>itana kya sochana</h2>
-        <img src="{{ url_for('static',filename='dog.webp') }}" alt="crying">
+        <div class="video-container">
+        <video controls>
+                <source src="{{ url_for('static', filename='videos/song2.mp4') }}" type="video/mp4">
+                Your browser does not support video playback.
+            </video>
+        </div>
         <img style="width: 75%;" src="{{ url_for('static',filename='allah.png') }}" alt="pagal">
         <p>mai itana insist kar raha hu</p>
         <p>abake bar mia "naa" kar option he nahe dunga</p>
 
-        <a href="https://ig.me/m/vishalkumar78044" style="display:inline-block; background:#f46822; color:white; padding:10px 18px;
-        border:0; border-radius:6px; cursor:pointer; font-size:16px;
-        text-decoration:none;">
-            Ok i will send
-        </a>
-        <h4>ab koi mai kitana he mana kar sakate hu</h4> <br>
-       
+        
+        <form action="{{ url_for('w') }}" method="POST">
+            <button class="btnch">Ok i will send</button>
+        </form>
+
+        <h4>ab mai kitana he mana kar sakate hu</h4> <br>
+
 
 
 
