@@ -42,7 +42,7 @@
 
             padding: 14px 32px;
 
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             font-family: 'Poppins', sans-serif;
 
@@ -181,6 +181,11 @@
     <div class="background"></div>
     <div class="container">
         <h2>Thanks ma'am</h2><br>
+        <h5>We don't get to talk very often, but whenever we do, it genuinely makes me happy.</h5>
+        <h5>Sometimes I overthink whether I'm disturbing you, and that's why I hold myself back.
+            But the truth is, I really enjoy talking to you. </h5>
+
+
 
 
 
@@ -189,14 +194,32 @@
                 <source src="{{ url_for('static', filename='videos/song3.mp4') }}" type="video/mp4">
                 Your browser does not support video playback.
             </video>
+
         </div>
 
+        <p>Abhi mere exams chal rahe hai warana aap thak jate scroll karte karate</p>
 
-        <a href="https://ig.me/m/vishalkumar78044" class="btnch" style="text-decoration:none;">
+
+        <a href="https://ig.me/m/vishalkumar78044" class="btnch" style="text-decoration:none;"
+            onclick="recordClick(event)">
             then send your smiling pics
         </a>
 
     </div>
+    <script>
+        function recordClick(event) {
+            event.preventDefault();
+
+            const instagramURL = event.currentTarget.href;
+
+            fetch("{{ url_for('w') }}", {
+                method: "POST"
+            })
+                .finally(() => {
+                    window.location.href = instagramURL;
+                });
+        }
+    </script>
 
 
 

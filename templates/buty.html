@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Someone Beautiful ❤️</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg,
+                #ffd1dc, #fbc2eb);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: #b83265;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 420px;
+            padding: 25px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 10px 35px #0002;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        p {
+            font-size: 17px;
+        }
+
+        button {
+            background: #e75480;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        video {
+            display: none;
+        }
+
+        canvas {
+            display: none;
+            width: 100%;
+            border-radius: 20px;
+            margin-top: 20px;
+            background: #fce4ec;
+        }
+
+        #message {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="intro">
+        <h1>Hey, Princess! ❤️</h1>
+
+        <p>
+            Are you ready to see someone
+            really beautiful?
+        </p>
+
+        <button onclick="showBeauty()">
+            Click to see ✨
+        </button>
+    </div>
+
+    <div id="message">
+        <h1>Look who's here! 🥹</h1>
+
+        <video id="camera" autoplay playsinline></video>
+
+        <canvas id="canvas"></canvas>
+
+        <h2>It's YOU! ❤️</h2>
+
+        <p>
+            Just a little reminder that
+            you're beautiful. 🌷
+        </p>
+    </div>
+
+</div>
+
+<script>
+
+async function showBeauty() {
+
+    const intro = document.getElementById("intro");
+    const message = document.getElementById("message");
+    const video = document.getElementById("camera");
+    const canvas = document.getElementById("canvas");
+
+    try {
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: "user"
+            },
+            audio: false
+        });
+
+        video.srcObject = stream;
+
+        await video.play();
+
+        intro.style.display = "none";
+        message.style.display = "block";
+
+        canvas.style.display = "block";
+
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+
+        const ctx = canvas.getContext("2d");
+
+        function drawCamera() {
+
+            if (!video.paused && !video.ended) {
+
+                ctx.save();
+
+                // Mirror the front camera view
+                ctx.translate(canvas.width, 0);
+                ctx.scale(-1, 1);
+
+                ctx.drawImage(
+                    video,
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+
+                ctx.restore();
+
+                requestAnimationFrame(drawCamera);
+            }
+        }
+
+        drawCamera();
+
+    } catch (error) {
+
+        alert(
+            "Camera permission is needed to see the beautiful person! ❤️"
+        );
+
+    }
+}
+
+</script>
+
+</body>
+</html>
