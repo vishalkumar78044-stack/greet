@@ -45,16 +45,12 @@ class ButtonClick(db.Model):
 
 class Lastclick(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-
     button_name = db.Column(db.String(50), nullable=False)
-
-    message = db.Column(db.String(500), nullable=True)
-
+    message = db.Column(db.Text, nullable=True)
     clicked_at = db.Column(
         db.DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc)
     )
-
 
 # Create database tables
 with app.app_context():
@@ -132,15 +128,12 @@ def j1():
      
 @app.route('/w', methods=['GET', 'POST'])
 def w():
-
     thank_you = False
 
     if request.method == 'POST':
-
         action = request.form.get('action')
 
         if action == 'message':
-
             user_message = request.form.get('message', '').strip()
 
             if user_message:
@@ -153,10 +146,6 @@ def w():
                 db.session.commit()
 
             thank_you = True
-
-        elif action == 'continue':
-            # Just continue to w.html
-            pass
 
     return render_template('w.html', thank_you=thank_you)
  
