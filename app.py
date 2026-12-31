@@ -48,7 +48,7 @@ class Lastclick(db.Model):
 
     button_name = db.Column(db.String(50), nullable=False)
 
-    message = db.Column(db.Text, nullable=True)
+    message = db.Column(db.String(500), nullable=True)
 
     clicked_at = db.Column(
         db.DateTime(timezone=True),
