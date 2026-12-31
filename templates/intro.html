@@ -15,7 +15,8 @@
 
         body {
             height: 100vh;
-            overflow: hidden;
+            overflow-y: auto;
+            overflow-x: hidden;
             font-family: 'Segoe UI', sans-serif;
             background: #111;
             color: white;
@@ -44,9 +45,52 @@
             }
         }
 
+        .btnch {
+            background: linear-gradient(135deg, #ff85a2, #ff5c8a);
+            color: white;
+
+            border: none;
+            border-radius: 30px;
+
+            padding: 14px 32px;
+
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+
+            letter-spacing: 0.5px;
+
+            cursor: pointer;
+
+            box-shadow: 0 5px 15px rgba(255, 92, 138, 0.3);
+
+            transition: all 0.3s ease;
+        }
+
+        /* Hover effect */
+        .btnch:hover {
+            background: linear-gradient(135deg, #ff5c8a, #ff3377);
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 8px 22px rgba(255, 92, 138, 0.45);
+        }
+
+        /* Click effect */
+        .btnch:active {
+            transform: scale(0.95);
+            box-shadow: 0 3px 8px rgba(255, 92, 138, 0.3);
+        }
+
+        /* Keyboard accessibility */
+        .btnch:focus-visible {
+            outline: 3px solid #ffb3c6;
+            outline-offset: 4px;
+        }
+
         /* Main content */
         .container {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -98,6 +142,10 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        .hidden {
+            display: none;
         }
 
         /* Music button */
@@ -158,10 +206,10 @@
             Just wanted to make you smile today.
             You deserve all the happiness.
             Keep shining and keep being amazing! ❤️<br>
-            one thing i find really beautiful about u is 
+            one thing i find really beautiful about u is
             your teeth. They're so symmetrical and small,
-            they look  really cute.<br>
-            I wrote all of this myself in this web so 
+            they look really cute.<br>
+            I wrote all of this myself in this web so
             don't think it is written by some ai. <br>
             do u want me to sing a song for u
         </p>
@@ -170,9 +218,22 @@
             ▶ Yes Please
         </button>
         <br>
+
+        <!-- dance  -->
+
+        <p>can i dance for u</p>
+        <br>
+        <img style="height: 90px;" id="danceImage" class="hidden" src="{{ url_for('static',filename='dance.webp') }}"
+            alt="your brasure can't lode it">
+        <br>
+        <button id="dance-btn"  class="btnch">Yes why not</button>
+        <br>
+
+
+
+        <!-- main  -->
         <form action="{{ url_for('confess') }}" method="POST">
-            <button type="submit" style="background:#f46822; color:white; padding:10px 18px;
-                 border:0; border-radius:6px; cursor:pointer; font-size:16px;">Want to say somthing</button>
+            <button type="submit" class="btnch">Want to say somthing</button>
         </form>
     </div>
 
@@ -185,6 +246,14 @@
     <script>
         const music = document.getElementById("bgMusic");
         const button = document.getElementById("musicBtn");
+
+        const image = document.getElementById("danceImage");
+        const dancebtn = document.getElementById("dance-btn");
+
+        dancebtn.addEventListener("click", () => {
+            image.classList.remove("hidden");
+            dancebtn.hidden = true
+        });
 
 
         button.addEventListener("click", async () => {
