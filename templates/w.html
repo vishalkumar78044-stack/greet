@@ -141,6 +141,74 @@
         }
 
 
+        .message-box {
+            width: 100%;
+            max-width: 420px;
+            padding: 25px;
+            margin: 25px auto;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 22px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .message-box h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+            color: #ffd6e7;
+        }
+
+        .message-box p {
+            font-size: 14px;
+            color: #f5dce6;
+            margin-bottom: 18px;
+        }
+
+        .message-box textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 14px;
+            outline: none;
+            resize: vertical;
+            background: rgba(255, 255, 255, 0.13);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .message-box textarea::placeholder {
+            color: #e8c5d2;
+        }
+
+        .message-box textarea:focus {
+            border-color: #ff91b8;
+            box-shadow: 0 0 12px rgba(255, 145, 184, 0.3);
+        }
+
+        .message-box button {
+            margin-top: 18px;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ff6b9d, #e84375);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .message-box button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(255, 107, 157, 0.4);
+        }
+
+
 
 
 
@@ -183,7 +251,42 @@
         <h2>Thanks ma'am</h2><br>
         <h5>We don't get to talk very often, but whenever we do, it genuinely makes me happy.</h5>
         <h5>Sometimes I overthink whether I'm disturbing you, and that's why I hold myself back.
-            But the truth is, talking to you always makes me happy.</h5>
+            But the truth is, talking to you always makes me happy.</h5><br>
+        <h5>It looks like u are too busy nowdays, it would be great if u tell me
+            when u are free whether after 6 months, 1 year or more
+        </h5><br>
+
+
+        <div class="message-box">
+
+            {% if not thank_you %}
+
+            <h3>💌 Leave me a little message</h3>
+            <p>I'd love to know what's on your mind...</p>
+
+            <form action="{{ url_for('w') }}" method="POST">
+
+                <input type="hidden" name="action" value="message">
+
+                <textarea name="message" id="message" placeholder="Write something here..." rows="4"
+                    required></textarea>
+
+                <button type="submit">
+                    Send your message ❤️
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <h3>Thank you! ❤️</h3>
+            <p>Your message made my day. </p>
+
+            {% endif %}
+
+        </div>
+
+
 
 
         <div class="video-container">
@@ -220,6 +323,18 @@
                     window.location.href = instagramURL;
                 });
         }
+
+        function sendMessage() {
+            const message = document.getElementById("message").value.trim();
+
+            if (!message) {
+                alert("Write something first! ❤️");
+                return;
+            }
+
+            alert("Your message means a lot! 💌");
+        }
+
     </script>
 
 </body>

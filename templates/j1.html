@@ -173,8 +173,14 @@
             </video>
         </div>
 
+        
+        
         <form action="{{ url_for('w') }}" method="POST">
+
+            <input type="hidden" name="action" value="continue">
+
             <button class="btnch">Thik hai</button>
+
         </form>
 
 
@@ -182,6 +188,7 @@
         <form action="{{ url_for('j2') }}" method="POST">
             <button class="btnch" type="submit">Bilkul nahe</button>
         </form>
+
 
 
 

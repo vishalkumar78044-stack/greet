@@ -184,9 +184,13 @@
         <!-- <p>can I</p> -->
 
 
+
+
         <form action="{{ url_for('w') }}" method="POST">
 
-            <button class="btnch" style="text-decoration:none;" type="submit">Yes why not</button>
+            <input type="hidden" name="action" value="continue">
+
+            <button class="btnch" type="submit">Yes why not</button>
 
         </form>
 

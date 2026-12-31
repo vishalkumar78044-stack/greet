@@ -45,12 +45,15 @@ class ButtonClick(db.Model):
 
 class Lastclick(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    button_name = db.Column(db.String(50),nullable=False)
+
+    button_name = db.Column(db.String(50), nullable=False)
+
+    message = db.Column(db.Text, nullable=True)
+
     clicked_at = db.Column(
         db.DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc)
     )
-
 
 
 # Create database tables
@@ -130,16 +133,32 @@ def j1():
 @app.route('/w', methods=['GET', 'POST'])
 def w():
 
+    thank_you = False
+
     if request.method == 'POST':
 
-        new_click = Lastclick(button_name="Instagram Link")
+        action = request.form.get('action')
 
-        db.session.add(new_click)
-        db.session.commit()
+        if action == 'message':
 
-        return render_template('w.html')
+            user_message = request.form.get('message', '').strip()
 
-    return render_template('w.html')
+            if user_message:
+                new_click = Lastclick(
+                    button_name="Message",
+                    message=user_message
+                )
+
+                db.session.add(new_click)
+                db.session.commit()
+
+            thank_you = True
+
+        elif action == 'continue':
+            # Just continue to w.html
+            pass
+
+    return render_template('w.html', thank_you=thank_you)
  
 
 @app.route('/j2',methods=['GET','POST'])
